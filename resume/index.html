@@ -130,6 +130,7 @@
 
         .entry {
             margin-bottom: 13px;
+            break-inside: avoid;
         }
 
         .entry:last-child {
@@ -249,11 +250,11 @@
         <header class="resume-header">
             <div>
                 <h1 class="resume-name">贺智贤</h1>
-                <div class="resume-meta">华东理工大学 · 计算机技术硕士在读 ｜ 上海 ｜ 方向：XXX</div>
+                <div class="resume-meta">华东理工大学 · 计算机技术硕士（2029 届） ｜ 上海 ｜ 随时到岗 · 可长期实习</div>
             </div>
             <div class="resume-contact">
-                <div>邮箱：hezia0113@163.com ｜ 手机：15956021225</div>
-                <div>GitHub：<a href="https://github.com/hezia1" target="_blank" rel="noopener noreferrer">github.com/hezia1</a> ｜ 主页：<a href="../index.html">hezia1.github.io</a></div>
+                <div>邮箱：hezia0113@163.com ｜ 手机/微信：15956021225</div>
+                <div>GitHub：<a href="https://github.com/hezia1" target="_blank" rel="noopener noreferrer">github.com/hezia1</a> ｜ 主页：<a href="https://hezia1.github.io/" target="_blank" rel="noopener noreferrer">hezia1.github.io</a></div>
             </div>
         </header>
 
@@ -263,12 +264,12 @@
                 <div class="entry-head">
                     <div>
                         <span class="entry-title">华东理工大学</span>
-                        <span class="entry-sub"> · 计算机技术（硕士研究生）</span>
+                        <span class="entry-sub"> · 计算机技术（硕士研究生 · 2029 届）</span>
                     </div>
-                    <span class="entry-time">2026.09 – 至今</span>
+                    <span class="entry-time">2026.09 – 2029.06</span>
                 </div>
                 <ul class="bullets">
-                    <li><strong>关注领域：</strong>AI Agent 系统工程、程序静态分析、应用安全基础设施与 XXX。</li>
+                    <li><strong>关注领域：</strong>AI Agent 系统工程、程序静态分析与应用安全基础设施。</li>
                 </ul>
             </div>
 
@@ -313,14 +314,14 @@
                         <span class="entry-title">PR-Sentinel：代码库影响面分析与 PR 风险审查多智能体系统</span>
                         <span class="entry-sub"> · <a href="https://github.com/hezia1/pr-sentinel" target="_blank" rel="noopener noreferrer">GitHub</a></span>
                     </div>
-                    <span class="entry-time">独立架构与全栈实现</span>
+                    <span class="entry-time">2026 · 独立架构与全栈实现</span>
                 </div>
                 <div class="entry-tech">技术栈：<code>Python 3.12 · LangGraph · MCP · Tree-sitter · Docker Sandbox · FastAPI · PostgreSQL/pgvector · Redis 7 · Langfuse · React 19</code></div>
                 <ul class="bullets">
                     <li><strong>双层反思状态机与 MCP 工具域：</strong>基于 LangGraph 构建 <code>Triage → AST∥Git → Sandbox → Skeptic 反思 → HITL → Report</code> 有环状态机；自研 3 组 MCP Server 实现 Tree-sitter 1–N 跳跨文件调用链与三维加权 pytest 单测映射、Git 热点/Revert 考古及 6 重隔离 Docker 沙箱（无网、只读根、非 root、<code>cap_drop ALL</code>、1G/1C/128 PIDs 限额、60s 强杀与 <code>auto</code> 临时副本防写冲突）。</li>
                     <li><strong>AgentHarness 运行底座与上下文工程：</strong>实现 Pydantic 自修正、SHA-256 指纹 Doom Loop 纠偏与 85% 预算硬熔断；落地超 1,500 Token 日志卸载 + <code>read_artifact</code> 翻页、保 <code>(assistant+tool)</code> 原子对滑动窗口压缩与 <code>&lt;untrusted_code_diff&gt;</code> 防注入；封装跨平台 Checkpointer 支持 HITL 挂起恢复与 Time-Travel 回溯。</li>
                     <li><strong>热连接池、长期记忆与分布式治理：</strong>设计单 Task 常驻热 MCP 连接池与多路复用并发执行；基于 <code>pgvector</code> 实现向量空间隔离、指纹去重与 90 天半衰期时间衰减误报抑制；基于 Redis 构建幂等缓存、Lua 原子锁、遵循 Happens-Before 语义的 Streams 跨 Worker SSE 与限流，打通 GitHub Webhook Sticky Comment 门禁与 Langfuse v2 观测。</li>
-                    <li><strong>60 例 Golden Dataset 客观消融评测：</strong>借评测定位修复同 PR 单测覆盖度跳过缺陷，相比裸 Diff 基线将 F1 从 <strong>40.0% 提升至 100.0%</strong>，误报率与幻觉率降至 <strong>0.0%</strong>，并将 <strong>41.1%</strong> Token 卸载至轻量模型。</li>
+                    <li><strong>60 例 Golden Dataset 客观消融评测：</strong>在离线确定性底座消融评测（支持 <code>--mode llm</code> 线上实测）中借评测定位修复同 PR 单测覆盖度跳过缺陷，相比裸 Diff 基线将 F1 从 <strong>40.0% 提升至 100.0%</strong>，误报率与幻觉率降至 <strong>0.0%</strong>，并将 <strong>41.1%</strong> Token 卸载至轻量模型。</li>
                 </ul>
             </div>
 
@@ -330,7 +331,7 @@
                         <span class="entry-title">砺安 · LianSec：本地优先 AI 驱动一体化应用安全与渗透测试平台</span>
                         <span class="entry-sub"> · <a href="https://github.com/hezia1/liansec-appsec" target="_blank" rel="noopener noreferrer">GitHub</a></span>
                     </div>
-                    <span class="entry-time">全栈架构与安全工程</span>
+                    <span class="entry-time">2026 · 核心自研</span>
                 </div>
                 <div class="entry-tech">技术栈：<code>FastAPI · Celery · React 19 · TypeScript · PostgreSQL 16 · Redis 7 · Docker Compose · Semgrep / Syft / Grype / Trivy / Checkov</code></div>
                 <ul class="bullets">
@@ -361,7 +362,7 @@
             <ul class="skill-lines">
                 <li><strong>语言水平：</strong>英语 CET-6，具备英文技术文档阅读与英文论文撰写能力。</li>
                 <li><strong>AI Agent 工程：</strong>熟悉 LangGraph 状态机、MCP 协议开发、AgentHarness 护栏与评测、pgvector 长期记忆、ModelRouter 分级路由与 Langfuse 可观测性。</li>
-                <li><strong>开发与数据：</strong>熟练使用 Python（FastAPI / Celery / Pytest / Ruff / Mypy）、C / C++、TypeScript、SQL；熟悉 PostgreSQL、Redis（Streams / Lua 锁 / 限流）、Neo4j、React 19 与 LDA/优化建模。</li>
+                <li><strong>开发与数据：</strong>熟练使用 Python（FastAPI / Celery / Pytest / Ruff / Mypy）、TypeScript、SQL；熟悉 PostgreSQL、Redis（Streams / Lua 锁 / 限流）、Neo4j、React 19 与 LDA/优化建模；具备 C / C++ 课程与数据结构基础。</li>
                 <li><strong>安全与基础设施：</strong>熟悉 Tree-sitter AST 分析、SAST/SCA/SBOM/IaC 工具链、Docker 多阶段构建与非 root/无网/反向代理隔离沙箱、RBAC/OIDC、Nginx 与 Linux。</li>
             </ul>
         </section>

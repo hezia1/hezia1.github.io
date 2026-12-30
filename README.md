@@ -12,11 +12,10 @@
 
 ---
 
-## 替换你的正式简历 PDF 与少量占位符
+## 后续维护
 
-1. **替换正式 PDF 简历（零改代码）**：做好正式简历后，直接覆盖 `assets/resume.pdf` 即可，顶部和联系页的「下载简历」按钮会自动下载你的新文件。
-2. **按需调整的少量文字**：
-   - `XXX`：确定求职方向后全局替换（目前仅出现在硕士关注方向与技术栈扩展位）。
+- **替换正式 PDF 简历（零改代码）**：当前 `assets/resume.pdf` 已基于 `resume/index.html` 自动生成真实中文 PDF；以后制作新版简历时直接覆盖 `assets/resume.pdf` 并 `git push` 即可。
+- **线上地址**：`https://hezia1.github.io/`（网页简历：`https://hezia1.github.io/resume/`）。
 
 ---
 
