@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>贺智贤 — 个人主页</title>
+    <meta name="description" content="贺智贤的个人主页，华东理工大学计算机技术硕士在读，展示教育背景、核心工程项目、实习经历与技术栈。">
+    <!-- 国内可用的高速字体镜像（Inter + 思源黑体 Noto Sans SC），display=swap 零阻塞 -->
+    <link rel="preconnect" href="https://fonts.loli.net" crossorigin>
+    <link href="https://fonts.loli.net/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <!-- 顶部固定导航（5 大独立视图切换 + 真实 PDF 简历下载） -->
+    <header class="site-header">
+        <div class="container nav-inner">
+            <a href="#about" class="brand" data-goto="about" aria-label="返回首页">
+                <span class="brand-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="16" height="16"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                </span>
+                <span>hezia1</span>
+            </a>
+
+            <nav class="nav-tabs" aria-label="主导航">
+                <button type="button" class="nav-tab active" data-nav-view="about">概览与教育</button>
+                <button type="button" class="nav-tab" data-nav-view="projects">核心项目</button>
+                <button type="button" class="nav-tab" data-nav-view="experience">实习与荣誉</button>
+                <button type="button" class="nav-tab" data-nav-view="skills">技术栈</button>
+                <button type="button" class="nav-tab" data-nav-view="contact">联系我</button>
+            </nav>
+
+            <div class="nav-actions">
+                <!-- 替换为正式简历时，只需直接覆盖 assets/resume.pdf 文件即可 -->
+                <a href="assets/resume.pdf" download="贺智贤-个人简历.pdf" class="btn btn-secondary btn-sm" data-download-cv>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    <span>下载简历</span>
+                </a>
+                <button class="icon-btn" id="themeToggle" type="button" aria-label="切换深浅色主题"></button>
+            </div>
+        </div>
+
+        <!-- 移动端横向视图切换条 -->
+        <nav class="mobile-nav" aria-label="移动端导航">
+            <div class="mobile-nav-inner">
+                <button type="button" class="nav-tab active" data-nav-view="about">概览与教育</button>
+                <button type="button" class="nav-tab" data-nav-view="projects">核心项目</button>
+                <button type="button" class="nav-tab" data-nav-view="experience">实习与荣誉</button>
+                <button type="button" class="nav-tab" data-nav-view="skills">技术栈</button>
+                <button type="button" class="nav-tab" data-nav-view="contact">联系我</button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- ══════════════════════════════════════════════════════
+             视图 1：概览与教育（默认首屏，教育背景优先呈现）
+             ══════════════════════════════════════════════════════ -->
+        <section class="page-view active" data-view="about" id="view-about">
+            <div class="container">
+                <div class="profile-banner">
+                    <div class="profile-identity">
+                        <img src="assets/images/avatar.jpg" alt="贺智贤" class="avatar-img">
+                        <div class="identity-text">
+                            <div class="eyebrow">
+                                <span class="eyebrow-dot" aria-hidden="true"></span>
+                                <span>华东理工大学 · 计算机技术硕士在读</span>
+                            </div>
+
+                            <h1 class="hero-name">贺智贤</h1>
+
+                            <div class="hero-actions">
+                                <button type="button" class="btn btn-primary btn-sm" data-goto="projects">
+                                    <span>查看核心项目</span>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                                </button>
+                                <a href="https://github.com/hezia1" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                                    <span>GitHub</span>
+                                </a>
+                                <button type="button" class="btn btn-secondary btn-sm" data-copy="hezia0113@163.com">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                                    <span>复制邮箱</span>
+                                </button>
+                                <button type="button" class="btn btn-ghost btn-sm" data-open-wechat>微信</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="profile-specs" aria-label="基本档案">
+                        <div class="spec-row">
+                            <span class="spec-key">院校与专业</span>
+                            <span class="spec-val">华东理工大学 · 计算机技术</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-key">本科微专业</span>
+                            <span class="spec-val">计算机科学与技术</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-key">核心技术栈</span>
+                            <span class="spec-val">Python · C++ · TypeScript · Docker</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-key">语言与地点</span>
+                            <span class="spec-val">英语 CET-6 · 上海</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 教育背景置顶展示 -->
+                <h2 class="sub-heading">
+                    <span>教育背景</span>
+                    <span class="meta">East China University of Science and Technology</span>
+                </h2>
+                <div class="edu-grid">
+                    <div class="edu-card">
+                        <div class="edu-top">
+                            <span class="edu-degree">硕士研究生</span>
+                            <span class="edu-time">2026.09 – 至今</span>
+                        </div>
+                        <div class="edu-school">华东理工大学</div>
+                        <div class="edu-major">计算机技术 · 硕士</div>
+                        <div class="edu-details">
+                            <div><strong>关注方向：</strong>AI Agent 系统工程、程序静态分析、应用安全基础设施与 XXX</div>
+                        </div>
+                    </div>
+
+                    <div class="edu-card">
+                        <div class="edu-top">
+                            <span class="edu-degree">本科</span>
+                            <span class="edu-time">2022.09 – 2026.06</span>
+                        </div>
+                        <div class="edu-school">华东理工大学</div>
+                        <div class="edu-major">信息管理与信息系统 · 学士（微专业：计算机科学与技术）</div>
+                        <div class="edu-details">
+                            <div><strong>核心课程：</strong>数据结构、操作系统、计算机网络、计算机组成原理、数据库程序设计、C 语言程序设计</div>
+                            <div><strong>主要荣誉：</strong>华东理工大学优秀奖学金、美国大学生数学建模竞赛二等奖、商创杯二等奖、银商杯三等奖</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 代表项目速览入口（点击直接跳转核心项目页） -->
+                <h2 class="sub-heading">
+                    <span>核心工程项目速览</span>
+                    <button type="button" class="btn btn-ghost btn-sm" data-goto="projects">查看完整技术深挖 →</button>
+                </h2>
+                <div class="preview-grid">
+                    <button type="button" class="preview-card" data-goto="projects">
+                        <div class="preview-head">
+                            <span class="preview-title">PR-Sentinel · 多智能体代码审查系统</span>
+                            <span class="preview-arrow">深入查看 →</span>
+                        </div>
+                        <p class="preview-desc">基于 LangGraph 有环状态机、3 组自研 MCP 工具服务（AST 调用链 / Git 考古 / 无网 Docker 沙箱）与 AgentHarness 运行护栏，实现可验证、零幻觉的 PR 影响面分析与合并门禁闭环。</p>
+                        <div class="preview-metrics">
+                            <span class="chip chip-mono">F1 100% / FPR 0%</span>
+                            <span class="chip chip-mono">轻模型卸载 41.1%</span>
+                            <span class="chip chip-mono">pgvector + Redis Streams</span>
+                        </div>
+                    </button>
+
+                    <button type="button" class="preview-card" data-goto="projects">
+                        <div class="preview-head">
+                            <span class="preview-title">砺安 · LianSec 应用安全与渗透平台</span>
+                            <span class="preview-arrow">深入查看 →</span>
+                        </div>
+                        <p class="preview-desc">本地优先一体化 ASPM 平台，整合双通道 SAST 审计、供应链双容器隔离解析、Agent 零密钥入箱 EDR 沙箱、自研独立原生渗透测试工作区及跨项目攻击链治理。</p>
+                        <div class="preview-metrics">
+                            <span class="chip chip-mono">六维漏洞对账</span>
+                            <span class="chip chip-mono">零密钥反向代理沙箱</span>
+                            <span class="chip chip-mono">独立原生渗透工作区</span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════════════════════════════
+             视图 2：核心项目（深度架构拆解 + 本科建模与图谱实践）
+             ══════════════════════════════════════════════════════ -->
+        <section class="page-view" data-view="projects" id="view-projects" hidden>
+            <div class="container">
+                <div class="view-header">
+                    <div>
+                        <div class="view-kicker">Projects &amp; Architecture</div>
+                        <h1 class="view-title">核心工程项目与深度拆解</h1>
+                    </div>
+                    <p class="view-desc">点击项目卡内页签可切换查看系统架构、难点权衡与模块规格</p>
+                </div>
+
+                <div class="projects-stack">
+                    <!-- 项目 1：PR-Sentinel -->
+                    <article class="case-card" data-tab-group>
+                        <div class="case-top">
+                            <div>
+                                <div class="case-title-line">
+                                    <h2 class="case-name">PR-Sentinel</h2>
+                                    <span class="case-pill">多智能体代码影响面分析与 PR 风险审查系统</span>
+                                </div>
+                                <div class="case-subtitle">独立架构设计与全栈实现 · M1–M15 全流程闭环 · 100+ 单元与集成测试</div>
+                            </div>
+                            <a href="https://github.com/hezia1/pr-sentinel" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                                <span>GitHub 仓库</span>
+                            </a>
+                        </div>
+
+                        <p class="case-pitch">
+                            传统 AI Code Review 直接将 Diff 喂给大模型，存在<strong>缺跨文件上下文漏报静默破坏、无历史记忆告警疲劳、重度编造行号、长日志溢出与沙箱安全失控</strong>四大硬伤。PR-Sentinel 以 <strong>“Model + Harness = Agent”</strong> 为核心，用确定性 MCP 工具取证 + LangGraph 有环反思状态机 + 独立 AgentHarness 护栏底座，打通 GitHub Webhook Sticky Comment 与 Commit Status 合并门禁闭环。
+                        </p>
+
+                        <div class="case-tabs" role="tablist" aria-label="PR-Sentinel 详情切换">
+                            <button type="button" class="tab-btn active" data-tab="overview" role="tab" aria-selected="true">架构与消融评测</button>
+                            <button type="button" class="tab-btn" data-tab="deep" role="tab" aria-selected="false">核心难点与架构权衡</button>
+                            <button type="button" class="tab-btn" data-tab="modules" role="tab" aria-selected="false">子系统与工程细节</button>
+                        </div>
+
+                        <div class="tab-panel active" data-panel="overview">
+                            <div class="arch-diagram">
+                                <div class="arch-header">
+                                    <span class="arch-title">五层无环解耦系统架构</span>
+                                    <span class="arch-note">harness 绝不反向导入 nodes · Protocol 解耦观测层</span>
+                                </div>
+                                <div class="arch-layers">
+                                    <div class="arch-row">
+                                        <span class="arch-layer-name">接入与交互</span>
+                                        <div class="arch-nodes">
+                                            <span class="arch-box">React 19 + React Flow + Dagre<em>调用链拓扑 / HITL / Time-Travel</em></span>
+                                            <span class="arch-box">GitHub Webhook<em>HMAC-SHA256 / Sticky PR Comment</em></span>
+                                        </div>
+                                    </div>
+                                    <div class="arch-row">
+                                        <span class="arch-layer-name">高可用网关</span>
+                                        <div class="arch-nodes">
+                                            <span class="arch-box">FastAPI 异步网关<em>常驻热池 / 单进程 SPA 托管</em></span>
+                                            <span class="arch-box">Redis 7 四大原语<em>幂等缓存 / Lua 锁 / Streams SSE / 滑动窗口限流</em></span>
+                                        </div>
+                                    </div>
+                                    <div class="arch-row">
+                                        <span class="arch-layer-name">编排与护栏</span>
+                                        <div class="arch-nodes">
+                                            <span class="arch-box arch-box-accent">LangGraph 有环状态机<em>Triage → AST∥Git → Sandbox → Skeptic → HITL → Report</em></span>
+                                            <span class="arch-box arch-box-accent">AgentHarness<em>Doom Loop / 85% 熔断 / 日志卸载 / 防注入</em></span>
+                                            <span class="arch-box">ModelRouter<em>强/轻分层路由</em></span>
+                                        </div>
+                                    </div>
+                                    <div class="arch-row">
+                                        <span class="arch-layer-name">MCP 工具域</span>
+                                        <div class="arch-nodes">
+                                            <span class="arch-box">ast-impact-mcp<em>Tree-sitter 1–N 跳调用链与单测映射</em></span>
+                                            <span class="arch-box">git-archaeology-mcp<em>Churn / Revert / Bug 考古</em></span>
+                                            <span class="arch-box">docker-sandbox-mcp<em>无网/只读/限额/60s强杀</em></span>
+                                        </div>
+                                    </div>
+                                    <div class="arch-row">
+                                        <span class="arch-layer-name">持久化观测</span>
+                                        <div class="arch-nodes">
+                                            <span class="arch-box">PostgreSQL + pgvector<em>Checkpointer 断点 + 误报长期记忆</em></span>
+                                            <span class="arch-box">Langfuse v2 Batch API<em>异步有界队列瀑布图 + HITL Score</em></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bench-wrapper">
+                                <div class="arch-header">
+                                    <span class="arch-title">60-Case Golden Dataset 三组架构消融对比（离线确定性底座评测）</span>
+                                    <span class="arch-note">36 高危正样本 + 24 安全负样本 · 覆盖 5 类主流框架模式</span>
+                                </div>
+                                <div class="bench-table-scroll">
+                                    <table class="bench-table">
+                                        <thead>
+                                            <tr>
+                                                <th>核心评测指标</th>
+                                                <th>Baseline（裸 Diff）</th>
+                                                <th>Agent（无护栏/无记忆）</th>
+                                                <th>PR-Sentinel（完整版）</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>F1 Score</td>
+                                                <td class="col-muted">40.0%</td>
+                                                <td class="col-muted">90.0%</td>
+                                                <td class="col-strong"><span class="bench-bar-track"><span class="bench-bar-fill" style="width:100%"></span></span>100.0% (+60.0 pp)</td>
+                                            </tr>
+                                            <tr>
+                                                <td>召回率 Recall / 根因定位率</td>
+                                                <td class="col-muted">27.8% / 27.8%</td>
+                                                <td class="col-muted">100.0% / 100.0%</td>
+                                                <td class="col-strong"><span class="bench-bar-track"><span class="bench-bar-fill" style="width:100%"></span></span>100.0% / 100.0%</td>
+                                            </tr>
+                                            <tr>
+                                                <td>误报率 FPR ↓</td>
+                                                <td class="col-muted">16.7%</td>
+                                                <td class="col-muted">33.3%</td>
+                                                <td class="col-strong">0.0%（修复 AST 映射缺陷后归零）</td>
+                                            </tr>
+                                            <tr>
+                                                <td>证据真实率 ↑ / 无证据幻觉率 ↓</td>
+                                                <td class="col-muted">0.0% / 100.0%</td>
+                                                <td class="col-muted">76.1% / 23.9%</td>
+                                                <td class="col-strong">100.0% / 0.0%</td>
+                                            </tr>
+                                            <tr>
+                                                <td>轻模型 Token 卸载占比</td>
+                                                <td class="col-muted">0.0%</td>
+                                                <td class="col-muted">0.0%</td>
+                                                <td class="col-strong"><span class="bench-bar-track"><span class="bench-bar-fill" style="width:41.1%"></span></span>41.1%（P50 363ms）</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <p class="bench-footnote">
+                                    <strong>评测驱动工程闭环：</strong>首轮 60 例基准暴露 <code>33.3%</code> 误报率（8/24）；顺藤摸瓜定位到 <code>locate_related_tests</code> 在同 PR 同时新增源码与单测文件时提前 <code>continue</code> 跳过覆盖度匹配的真实 Bug，修复后 FPR 归零。
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="tab-panel" data-panel="deep">
+                            <div class="deep-grid">
+                                <div class="deep-card">
+                                    <div class="deep-head">
+                                        <span class="deep-idx">01</span>
+                                        <h3 class="deep-title">双层反思闭环与跨平台 Checkpointer</h3>
+                                    </div>
+                                    <p class="deep-body">
+                                        外层 LangGraph 支持并行 Fan-out/Fan-in（<code>operator.add</code> Reducer 保障并发写入零冲突）与 <code>Skeptic_Reviewer</code> 条件打回（自动递增 <code>max_call_depth</code>）；内层 <code>AgentHarness</code> 用 SHA-256 参数指纹截断 Doom Loop、85% 客观资源预算硬熔断。针对 Windows <code>ProactorEventLoop</code> 与 <code>psycopg</code> 冲突，封装 <code>AsyncCompatPostgresSaver</code> 与严格 msgpack 序列化白名单，实现跨进程 HITL 挂起恢复与 Time-Travel 回溯。
+                                    </p>
+                                    <div class="deep-outcome">结果：兼顾强可控性与跨天断点恢复，无证据幻觉率压降至 0%</div>
+                                </div>
+
+                                <div class="deep-card">
+                                    <div class="deep-head">
+                                        <span class="deep-idx">02</span>
+                                        <h3 class="deep-title">长上下文卸载、原子窗口压缩与防注入</h3>
+                                    </div>
+                                    <p class="deep-body">
+                                        超 1,500 Token 日志经 <code>ArtifactOffloader</code> 落盘并注入错误优先摘要（头 + 关键报错行 + 尾），模型通过正则白名单 <code>read_artifact</code> 按行翻页；<code>ContextWindowCompressor</code> 将 <code>assistant(tool_calls)</code> 与紧邻 <code>tool</code> 响应绑定为不可拆分原子单元，杜绝截断引发 API 400；不可信 Diff 先转义逃逸闭合标签再包入 <code>&lt;untrusted_code_diff&gt;</code>，并限定 LLM 禁止将已证实高危风险降级。
+                                    </p>
+                                    <div class="deep-outcome">结果：避免大 PR 上下文爆炸、协议断裂与注释 Prompt 注入越狱</div>
+                                </div>
+
+                                <div class="deep-card">
+                                    <div class="deep-head">
+                                        <span class="deep-idx">03</span>
+                                        <h3 class="deep-title">热 MCP 并发复用与 6 重隔离沙箱</h3>
+                                    </div>
+                                    <p class="deep-body">
+                                        针对每次请求冷启动 3 个 MCP 子进程耗时 ~3 秒及 <code>anyio</code> CancelScope 跨 Task 退出的 <code>RuntimeError</code>，设计单 Task 专职协程 <code>_resource_owner_loop</code> 保活热池，利用 JSON-RPC <code>request_id</code> 多路复用信号量实现 <code>pytest</code>/<code>ruff</code>/<code>mypy</code> 真并行。Docker 沙箱落实无网、只读根、非 root、<code>cap_drop ALL</code>、1G/1C/128 PIDs 限额与 60s 强杀，<code>auto</code> 模式在只读写入冲突时自动切换过滤临时副本。
+                                    </p>
+                                    <div class="deep-outcome">结果：消除冷启动开销，解决写工作区单测假失败且保证隔离零逃逸</div>
+                                </div>
+
+                                <div class="deep-card">
+                                    <div class="deep-head">
+                                        <span class="deep-idx">04</span>
+                                        <h3 class="deep-title">pgvector 记忆治理与 Redis Happens-Before</h3>
+                                    </div>
+                                    <p class="deep-body">
+                                        <code>pgvector</code> 长期记忆按 <code>embedding_model</code> 隔离向量空间，远端故障降级 SQL 结构化召回；采用 SHA-256 指纹原子 Upsert 去重，以 90 天半衰期时间衰减 × 确认次数对数强化重排，双重锚点校验才静默误报。网关用 Redis Streams 替代 Pub/Sub 支持 <code>Last-Event-ID</code> 续传，严格保证任务状态落库<strong>先于</strong>终态帧 <code>XADD</code>，根治前端毫秒级竞态读脏。
+                                    </p>
+                                    <div class="deep-outcome">结果：跨 Worker 状态强一致，重复提交秒级命中缓存或 Single-Flight 合并</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tab-panel" data-panel="modules">
+                            <div class="spec-grid">
+                                <div class="spec-card">
+                                    <div class="spec-card-title">ast-impact-mcp（Tree-sitter 调用链）</div>
+                                    <div class="spec-card-desc">插件化 <code>LanguageAnalyzer</code> 抽象 + <code>(path, mtime, size)</code> 语法树缓存；BFS 1–3 跳反向调用图带循环保护；三维加权单测映射（AST Import +5 / 命名约定 +2 / 符号调用 +3）精准定位至 pytest node ID。</div>
+                                </div>
+                                <div class="spec-card">
+                                    <div class="spec-card-title">git-archaeology-mcp &amp; 多源 Diff 降噪</div>
+                                    <div class="spec-card-desc">统计文件热点 Churn、历史 Revert 与相似 Bug Commit 上下文；强制 <code>stdin=DEVNULL</code> 解决 Windows stdio 子进程管道死锁；解析 Unified Diff 精确行号并自动过滤锁文件与二进制产物。</div>
+                                </div>
+                                <div class="spec-card">
+                                    <div class="spec-card-title">ModelRouter &amp; Langfuse v2 可观测性</div>
+                                    <div class="spec-card-desc">规划/推理/反思走 Strong 层，报告/摘要走 Light 层（41.1% Token 卸载）；直连 Langfuse v2 Batch API，通过 <code>BoundedAsyncObservabilityBackend</code>（有界队列 200 + 退避重试 + shutdown drain）零阻塞记录瀑布图与 HITL Score。</div>
+                                </div>
+                                <div class="spec-card">
+                                    <div class="spec-card-title">React Flow 可视化与 GitHub 门禁闭环</div>
+                                    <div class="spec-card-desc">Dagre 自动分层拓扑图实时高亮直接变更、受影响调用方与单测通过/失败节点；Webhook 鉴权防重试风暴，支持 Sticky Comment 原位 <code>PATCH</code> 刷新与 Commit Status 阻断门禁。</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tech-bar">
+                            <span class="chip chip-mono">Python 3.12</span>
+                            <span class="chip chip-mono">LangGraph</span>
+                            <span class="chip chip-mono">MCP</span>
+                            <span class="chip chip-mono">Tree-sitter</span>
+                            <span class="chip chip-mono">Docker Sandbox</span>
+                            <span class="chip chip-mono">FastAPI + SSE</span>
+                            <span class="chip chip-mono">PostgreSQL + pgvector</span>
+                            <span class="chip chip-mono">Redis 7</span>
+                            <span class="chip chip-mono">Langfuse v2</span>
+                            <span class="chip chip-mono">React 19 + React Flow</span>
+                        </div>
+                    </article>
+
+                    <!-- 项目 2：砺安 · LianSec -->
+                    <article class="case-card" data-tab-group>
+                        <div class="case-top">
+                            <div>
+                                <div class="case-title-line">
+                                    <h2 class="case-name">砺安 · LianSec</h2>
+                                    <span class="case-pill">本地优先 AI 驱动一体化应用安全与渗透测试平台</span>
+                                </div>
+                                <div class="case-subtitle">ASPM 全生命周期治理 · SAST / SCA / IaC / Agent 沙箱审计 / 独立原生渗透工作区</div>
+                            </div>
+                            <a href="https://github.com/hezia1/liansec-appsec" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                                <span>GitHub 仓库</span>
+                            </a>
+                        </div>
+
+                        <p class="case-pitch">
+                            面向本地与离线内网环境的综合性应用安全平台（ASPM）。针对传统安全工具链割裂、规则误报泛滥及 AI 扩展（Skill / MCP / Plugin）缺乏安全审计手段的痛点，系统统一整合 <strong>SAST 源码深度审计、SCA/SBOM 供应链分析、容器/IaC 检查、Agent 三阶段动态沙箱审计、自研独立原生渗透测试工作区</strong> 及 <strong>代码图谱与跨项目攻击链治理</strong>，基于纯公开镜像编排，三条命令即可全栈启动。
+                        </p>
+
+                        <div class="case-tabs" role="tablist" aria-label="LianSec 详情切换">
+                            <button type="button" class="tab-btn active" data-tab="overview" role="tab" aria-selected="true">架构与界面预览</button>
+                            <button type="button" class="tab-btn" data-tab="deep" role="tab" aria-selected="false">核心难点与架构权衡</button>
+                            <button type="button" class="tab-btn" data-tab="modules" role="tab" aria-selected="false">安全治理与能力域</button>
+                        </div>
+
+                        <div class="tab-panel active" data-panel="overview">
+                            <div class="arch-diagram">
+                                <div class="arch-header">
+                                    <span class="arch-title">双工作区隔离架构与 8 服务便携编排</span>
+                                    <span class="arch-note">主站数据卷与渗透数据卷物理隔离 · 零预置密钥</span>
+                                </div>
+                                <div class="arch-layers">
+                                    <div class="arch-row">
+                                        <span class="arch-layer-name">双工作区入口</span>
+                                        <div class="arch-nodes">
+                                            <span class="arch-box">主站安全工作台<em>React 19 + Nginx :18677</em></span>
+                                            <span class="arch-box arch-box-accent">自研原生渗透工作区<em>独立入口 :18681 · 受限 Cookie 会话桥接</em></span>
+                                        </div>
+                                    </div>
+                                    <div class="arch-row">
+                                        <span class="arch-layer-name">核心服务层</span>
+                                        <div class="arch-nodes">
+                                            <span class="arch-box">FastAPI 平台后端<em>RBAC / OIDC / 台账 / 报告 / MCP 开放</em></span>
+                                            <span class="arch-box">通用 Scan Worker<em>Celery · SAST / SCA / IaC / 图谱</em></span>
+                                            <span class="arch-box">隔离 Sandbox Worker<em>独立队列 · Agent &amp; 移动端沙箱</em></span>
+                                        </div>
+                                    </div>
+                                    <div class="arch-row">
+                                        <span class="arch-layer-name">引擎与沙箱</span>
+                                        <div class="arch-nodes">
+                                            <span class="arch-box">静态与供应链引擎<em>Semgrep / Gitleaks / Syft / Grype / Trivy / Checkov</em></span>
+                                            <span class="arch-box arch-box-accent">Agent EDR 隔离沙箱<em>蜜罐凭据 + 宿主机反向代理 + 三源监控</em></span>
+                                            <span class="arch-box arch-box-accent">独立渗透执行引擎<em>core(15) / kali(50+) 双档自动对账</em></span>
+                                        </div>
+                                    </div>
+                                    <div class="arch-row">
+                                        <span class="arch-layer-name">数据与治理</span>
+                                        <div class="arch-nodes">
+                                            <span class="arch-box">PostgreSQL 16 + Redis 7<em>六维对账台账 / 执行租约</em></span>
+                                            <span class="arch-box">独立渗透存储卷<em>事务级零敏感审计触发器</em></span>
+                                            <span class="arch-box">DevSecOps &amp; GRC<em>PR 门禁 / 5 阶退避回调</em></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="gallery-grid">
+                                <figure class="shot-card" data-lightbox="assets/images/liansec-dashboard.png" data-caption="砺安 LianSec 主站 · 安全总览、去重漏洞台账与扫描态势（支持浅色/深色主题）">
+                                    <div class="shot-thumb">
+                                        <img src="assets/images/liansec-dashboard.png" alt="砺安 LianSec 安全总览界面" loading="lazy">
+                                    </div>
+                                    <figcaption class="shot-caption">
+                                        <span>主站安全总览与去重台账</span>
+                                        <span>点击放大</span>
+                                    </figcaption>
+                                </figure>
+                                <figure class="shot-card" data-lightbox="assets/images/liansec-pentest.png" data-caption="砺安 LianSec · 自研独立原生渗透测试工作区（会话桥接、多工具对账与台账联动）">
+                                    <div class="shot-thumb">
+                                        <img src="assets/images/liansec-pentest.png" alt="砺安 LianSec 独立原生渗透测试工作区界面" loading="lazy">
+                                    </div>
+                                    <figcaption class="shot-caption">
+                                        <span>独立原生渗透测试工作区</span>
+                                        <span>点击放大</span>
+                                    </figcaption>
+                                </figure>
+                            </div>
+                        </div>
+
+                        <div class="tab-panel" data-panel="deep">
+                            <div class="deep-grid">
+                                <div class="deep-card">
+                                    <div class="deep-head">
+                                        <span class="deep-idx">01</span>
+                                        <h3 class="deep-title">双通道 SAST 审计与六维漏洞对账</h3>
+                                    </div>
+                                    <p class="deep-body">
+                                        先由 Semgrep / Gitleaks 与多语言静态路由解析器（Spring 注解、前后端跨端接口对照、Python/Go/Rust 调用链）提取线索，再经双通道 AI 审计（自主分段续跑 vs 服务端无工具按需拉取依赖符号二次复核），强制每条结论绑定源码数据流证据锚点。落地<strong>项目 × 分支 × 技能 × 来源 × PR × 引擎</strong>六维隔离对账，并内置 AI 网关静默失败保护，避免模型超时空返回把历史漏洞误判为“已修复”。
+                                    </p>
+                                    <div class="deep-outcome">结果：规则告警四态裁定降噪，跨分支/增量扫描生命周期零串扰</div>
+                                </div>
+
+                                <div class="deep-card">
+                                    <div class="deep-head">
+                                        <span class="deep-idx">02</span>
+                                        <h3 class="deep-title">Agent 扩展三阶段审计与“零密钥入箱”沙箱</h3>
+                                    </div>
+                                    <p class="deep-body">
+                                        面向 Skill / MCP / Plugin / AI Agent 构建“4 类专项检测器 + 9 大规则库 → 4 套语义审计技能 → 隔离 Docker 动态验证”三阶段纵深防线。沙箱内注入高仿真<strong>蜜罐凭据</strong>诱捕窃密行为，容器仅持占位令牌，所有模型请求经<strong>宿主机反向代理</strong>完成域名白名单核验、无感密钥替换与频次限流；同时挂载<strong>工具钩子 + 文件监控 + 系统调用追踪</strong>三源 EDR，适配 6 类主流 AI 客户端。
+                                    </p>
+                                    <div class="deep-outcome">结果：彻底杜绝恶意扩展窃取真实 API Key，捕获隐蔽反弹 Shell 与工具投毒</div>
+                                </div>
+
+                                <div class="deep-card">
+                                    <div class="deep-head">
+                                        <span class="deep-idx">03</span>
+                                        <h3 class="deep-title">独立原生渗透工作区、会话桥接与工具自动对账</h3>
+                                    </div>
+                                    <p class="deep-body">
+                                        构建容器化独立的交互式渗透执行工作区，与主站实现存储卷和模型通道物理隔离。主站核验权限后签发路径受限加密会话 Cookie 桥接访问，不暴露主站令牌且登出双向联动失效；工作区每次请求实时回调主站鉴权并封堵高危越权接口。设计 <code>core</code>（15 项核心）与 <code>kali</code>（50+ 项扩展）双档容器，<strong>启动期自动探测工具二进制并对账显隐状态</strong>；底层数据库挂载事务级触发器记录零敏感执行审计，渗透发现自动回流主站台账。
+                                    </p>
+                                    <div class="deep-outcome">结果：打通静态发现与动态实战验证闭环，避免 AI Agent 误调缺失工具空转</div>
+                                </div>
+
+                                <div class="deep-card">
+                                    <div class="deep-head">
+                                        <span class="deep-idx">04</span>
+                                        <h3 class="deep-title">移动端双容器隔离解析与跨项目攻击链</h3>
+                                    </div>
+                                    <p class="deep-body">
+                                        针对 iOS / Android / HarmonyOS 依赖解析需运行原生构建工具的高危痛点，采用<strong>无直连外网解析容器 + 最小化白名单出口代理</strong>双容器隔离，失败自动降级纯静态解析，并基于依赖图定位“高杠杆升级点”。在项目组层面融合代码安全图谱，以<strong>确定性 CWE 模板匹配 + 大模型拓扑开放发现</strong>双通道挖掘跨仓库复合攻击链，叠加账龄递增因子输出 0–100 分 A–F 级 ASPM 评分。
+                                    </p>
+                                    <div class="deep-outcome">结果：从孤立告警升级为组织级可量化风险决策，阻断构建期 SSRF 与外联</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tab-panel" data-panel="modules">
+                            <div class="spec-grid">
+                                <div class="spec-card">
+                                    <div class="spec-card-title">源码级 SCA 证据与图感知升级计划</div>
+                                    <div class="spec-card-desc">Syft 生成 CycloneDX SBOM + Grype 离线漏洞匹配，严格区分“仅依赖声明 / 静态导入 / 运行时可达”三层证据，AI 分级 P0–P3 排期并计算最小改动收敛方案。</div>
+                                </div>
+                                <div class="spec-card">
+                                    <div class="spec-card-title">SRC 周期验证、赏金评估与 DevSecOps 联动</div>
+                                    <div class="spec-card-desc">AI 抽取非结构化 SRC 报告，基于事实黑板 Plan/Execute 周期复测与防重复提交；对接 GitHub/GitLab/Bitbucket PR 门禁与防 DNS 重绑定的 5 阶指数退避 GRC 回调。</div>
+                                </div>
+                                <div class="spec-card">
+                                    <div class="spec-card-title">人审闭环的技能进化与多上下文 AI 助手</div>
+                                    <div class="spec-card-desc">误报反哺仅生成可审阅补丁提案、绝不静默改规则；AI 安全助手支持全局/项目/单漏洞/CVE 四场景问答，可直接触发漏洞复测或跨全平台 SBOM 排查 0-day。</div>
+                                </div>
+                                <div class="spec-card">
+                                    <div class="spec-card-title">8 大能力域内置 MCP 开放 &amp; 安全基线测试</div>
+                                    <div class="spec-card-desc">受控对外开放项目管理、运营聚合、供应链图谱、应急复测与平台自诊断等 8 类 MCP 能力域；配套安全加固（<code>portable_and_hardening.py</code>）与结果完整性回归测试。</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tech-bar">
+                            <span class="chip chip-mono">FastAPI + Celery</span>
+                            <span class="chip chip-mono">React 19 + TypeScript</span>
+                            <span class="chip chip-mono">PostgreSQL 16</span>
+                            <span class="chip chip-mono">Redis 7</span>
+                            <span class="chip chip-mono">Docker Multi-Stage</span>
+                            <span class="chip chip-mono">Semgrep / Syft / Grype / Trivy</span>
+                            <span class="chip chip-mono">RBAC / OIDC</span>
+                            <span class="chip chip-mono">MCP / EDR Sandbox</span>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- 本科阶段数据建模与知识图谱项目 -->
+                <h2 class="sub-heading">
+                    <span>其他项目与建模实践</span>
+                    <span class="meta">知识图谱 · NLP 文本挖掘 · 优化算法建模</span>
+                </h2>
+                <div class="secondary-projects">
+                    <article class="mini-project">
+                        <div class="mini-project-top">
+                            <h3 class="mini-project-title">在线健康社区主题识别及知识图谱构建</h3>
+                            <span class="mini-project-time">2024.12 – 2025.06</span>
+                        </div>
+                        <div class="mini-project-meta">项目负责人 · Python / jieba / LDA / Neo4j</div>
+                        <ul class="mini-project-list">
+                            <li>面向在线健康社区高血压医患问答与科普文本，使用 Python 构建采集、去重、清洗与结构化预处理流水线。</li>
+                            <li>基于 <code>jieba</code> 分词与 <strong>LDA 主题模型</strong> 对语料进行聚类分析，识别患者高频关注议题并完成主题解释性归类。</li>
+                            <li>抽取疾病、症状、检查与治疗等实体及关联关系，基于 <strong>Neo4j</strong> 图数据库完成高血压领域知识图谱构建与关联可视化。</li>
+                        </ul>
+                    </article>
+
+                    <article class="mini-project">
+                        <div class="mini-project-top">
+                            <h3 class="mini-project-title">可持续旅游多目标优化建模（美赛二等奖）</h3>
+                            <span class="mini-project-time">2025.01 – 2025.02</span>
+                        </div>
+                        <div class="mini-project-meta">队长 · 多指标建模 / 模拟退火算法 / 英文论文</div>
+                        <ul class="mini-project-list">
+                            <li>围绕可持续旅游决策场景，整合游客规模、环境成本与经济收益等多维指标，抽象复杂约束下的系统量化评估框架。</li>
+                            <li>设计多目标优化模型并采用 <strong>模拟退火算法（Simulated Annealing）</strong> 搜索近似最优解，支撑不同政策变量下的方案敏感性评估。</li>
+                            <li>统筹团队分工并主导完成全英文分析报告撰写，获美国大学生数学建模竞赛二等奖。</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════════════════════════════
+             视图 3：实习与荣誉
+             ══════════════════════════════════════════════════════ -->
+        <section class="page-view" data-view="experience" id="view-experience" hidden>
+            <div class="container">
+                <div class="view-header">
+                    <div>
+                        <div class="view-kicker">Experience &amp; Honors</div>
+                        <h1 class="view-title">实习经历与竞赛荣誉</h1>
+                    </div>
+                    <p class="view-desc">工业界项目实践与学科竞赛沉淀</p>
+                </div>
+
+                <h2 class="sub-heading">
+                    <span>实习经历</span>
+                    <span class="meta">工业自动化场景 · 路径拓扑建模与脚本化评估</span>
+                </h2>
+                <article class="exp-card">
+                    <div class="exp-head">
+                        <h3 class="exp-org">舍弗勒有限公司（Schaeffler）</h3>
+                        <span class="edu-time">2024.06 – 2024.08</span>
+                    </div>
+                    <div class="exp-role">项目实习生 · 工业自动化与 AGV 路径调度分析</div>
+                    <ul class="exp-bullets">
+                        <li><strong>车间拓扑抽象与图数据建模：</strong>将产线工位布局、通道节点、行驶约束与任务分配逻辑抽象为结构化路径图模型与标准化数据表，支撑多版本 AGV 调度方案的自动化分析与复用。</li>
+                        <li><strong>Python 脚本化路径对比与冲突检测：</strong>编写 <strong>Python</strong> 数据处理与评估脚本（结合 Excel 交叉校验），对多套候选运行路径进行批量对比、节点交汇冲突检测与节拍瓶颈识别，定位潜在拥堵与低效路段并输出量化优化结论。</li>
+                        <li><strong>工程约束抽象与跨团队协同：</strong>协同生产、设备及外部供应商梳理现场运行边界条件，将非结构化工业约束转化为可计算、可验证的评估指标，推动 AGV 路径方案按期迭代落地。</li>
+                    </ul>
+                    <div class="chip-row">
+                        <span class="chip chip-mono">Python</span>
+                        <span class="chip">图拓扑与路径建模</span>
+                        <span class="chip">冲突检测分析</span>
+                        <span class="chip">自动化数据处理脚本</span>
+                    </div>
+                </article>
+
+                <h2 class="sub-heading">
+                    <span>竞赛获奖与奖学金</span>
+                    <span class="meta">算法建模 · 数据分析 · 综合学业</span>
+                </h2>
+                <div class="awards-grid">
+                    <div class="award-card">
+                        <div class="award-top">
+                            <span class="award-level">国际二等奖</span>
+                            <span class="edu-time">2025</span>
+                        </div>
+                        <div class="award-title">美国大学生数学建模竞赛（MCM/ICM）</div>
+                        <div class="award-desc">担任队长，基于多目标约束与模拟退火算法完成可持续旅游决策优化建模及全英文论文撰写。</div>
+                    </div>
+
+                    <div class="award-card">
+                        <div class="award-top">
+                            <span class="award-level">二等奖</span>
+                            <span class="edu-time">本科期间</span>
+                        </div>
+                        <div class="award-title">商创杯创业仿真决策大赛</div>
+                        <div class="award-desc">负责商业系统数据分析与多轮运营决策建模。</div>
+                    </div>
+
+                    <div class="award-card">
+                        <div class="award-top">
+                            <span class="award-level">三等奖</span>
+                            <span class="edu-time">本科期间</span>
+                        </div>
+                        <div class="award-title">银商杯智慧支付大赛</div>
+                        <div class="award-desc">聚焦推荐算法与时间序列预测建模，完成智慧支付场景数据挖掘任务。</div>
+                    </div>
+
+                    <div class="award-card">
+                        <div class="award-top">
+                            <span class="award-level">校级荣誉</span>
+                            <span class="edu-time">本科期间</span>
+                        </div>
+                        <div class="award-title">华东理工大学优秀奖学金</div>
+                        <div class="award-desc">本科阶段获校级优秀奖学金，并辅修完成计算机科学与技术微专业。</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════════════════════════════
+             视图 4：技术栈
+             ══════════════════════════════════════════════════════ -->
+        <section class="page-view" data-view="skills" id="view-skills" hidden>
+            <div class="container">
+                <div class="view-header">
+                    <div>
+                        <div class="view-kicker">Technical Stack</div>
+                        <h1 class="view-title">技术栈与能力图谱</h1>
+                    </div>
+                    <p class="view-desc">结合工程项目落地与数据分析建模沉淀</p>
+                </div>
+
+                <div class="skills-grid">
+                    <div class="skill-group">
+                        <div class="skill-group-head">
+                            <span class="skill-group-title">AI Agent 与运行时工程</span>
+                            <span class="skill-group-sub">Agentic Systems</span>
+                        </div>
+                        <div class="skill-pills">
+                            <span class="chip">LangGraph 有环状态机</span>
+                            <span class="chip">MCP 协议与多 Server 治理</span>
+                            <span class="chip">AgentHarness 护栏底座</span>
+                            <span class="chip">长上下文卸载与原子压缩</span>
+                            <span class="chip">pgvector 长期记忆</span>
+                            <span class="chip">ModelRouter 分级路由</span>
+                            <span class="chip">Langfuse 观测与消融评测</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-group">
+                        <div class="skill-group-head">
+                            <span class="skill-group-title">后端开发与分布式架构</span>
+                            <span class="skill-group-sub">Backend &amp; Data</span>
+                        </div>
+                        <div class="skill-pills">
+                            <span class="chip">Python / FastAPI / Celery</span>
+                            <span class="chip">C / C++</span>
+                            <span class="chip">PostgreSQL / SQL / Neo4j</span>
+                            <span class="chip">Redis (Streams / Lua 锁 / 限流)</span>
+                            <span class="chip">REST API / SSE 流式通信</span>
+                            <span class="chip">RBAC / OIDC / Webhook</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-group">
+                        <div class="skill-group-head">
+                            <span class="skill-group-title">程序分析、安全与容器隔离</span>
+                            <span class="skill-group-sub">AppSec &amp; Infra</span>
+                        </div>
+                        <div class="skill-pills">
+                            <span class="chip">Tree-sitter AST 分析</span>
+                            <span class="chip">SAST / SCA / SBOM / IaC</span>
+                            <span class="chip">Docker 多阶段容器编排</span>
+                            <span class="chip">无网 / 非 root / 反向代理沙箱</span>
+                            <span class="chip">Nginx / Linux / Git</span>
+                            <span class="chip">Pytest / Ruff / Mypy</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-group">
+                        <div class="skill-group-head">
+                            <span class="skill-group-title">前端可视化与数据建模</span>
+                            <span class="skill-group-sub">Frontend &amp; Modeling</span>
+                        </div>
+                        <div class="skill-pills">
+                            <span class="chip">React 19 / TypeScript / Vite</span>
+                            <span class="chip">React Flow + Dagre 拓扑图</span>
+                            <span class="chip">LDA 主题建模 / 知识图谱</span>
+                            <span class="chip">模拟退火优化 / 时序预测</span>
+                            <span class="chip">Matlab / SPSS / Excel 建模</span>
+                            <span class="chip editable">[补充 XXX 方向技能]</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cert-strip">
+                    <div class="cert-item">
+                        <strong>语言水平 · 英语 CET-6</strong>
+                        <span>具备流畅的英文技术文档阅读与英文学术论文写作能力</span>
+                    </div>
+                    <div class="cert-item">
+                        <strong>计算机基础素养</strong>
+                        <span>系统修读数据结构、操作系统、计网、计组与数据库，具备跨端工程交付能力</span>
+                    </div>
+                    <div class="cert-item">
+                        <strong>AI 工程协作工作流</strong>
+                        <span>熟练运用 AI 工具链辅助数据清洗、代码调试、自动化测试与技术文档沉淀</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════════════════════════════
+             视图 5：联系我
+             ══════════════════════════════════════════════════════ -->
+        <section class="page-view" data-view="contact" id="view-contact" hidden>
+            <div class="container">
+                <div class="view-header">
+                    <div>
+                        <div class="view-kicker">Contact</div>
+                        <h1 class="view-title">联系方式</h1>
+                    </div>
+                </div>
+
+                <div class="contact-layout">
+                    <div class="contact-list">
+                        <div class="contact-item">
+                            <div class="contact-item-info">
+                                <strong>电子邮箱</strong>
+                                <span>hezia0113@163.com</span>
+                            </div>
+                            <button type="button" class="btn btn-secondary btn-sm" data-copy="hezia0113@163.com">复制邮箱</button>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-item-info">
+                                <strong>GitHub</strong>
+                                <span>github.com/hezia1</span>
+                            </div>
+                            <a href="https://github.com/hezia1" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">前往主页 ↗</a>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-item-info">
+                                <strong>微信联系</strong>
+                                <span>微信号：15956021225</span>
+                            </div>
+                            <button type="button" class="btn btn-secondary btn-sm" data-copy="15956021225">复制微信号</button>
+                        </div>
+                    </div>
+
+                    <div class="contact-qr-card">
+                        <img src="assets/images/wechat-qr.jpg" alt="贺智贤微信二维码">
+                        <strong>微信扫码添加</strong>
+                        <span>微信号：15956021225</span>
+                    </div>
+                </div>
+
+                <div class="contact-banner">
+                    <p>需要附件归档版本？可直接下载 PDF 简历，或在线查看网页版简历。</p>
+                    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                        <a href="assets/resume.pdf" download="贺智贤-个人简历.pdf" class="btn btn-primary btn-sm" data-download-cv>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                            <span>下载简历 PDF</span>
+                        </a>
+                        <a href="resume/index.html" class="btn btn-secondary btn-sm">在线预览网页简历</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>© 2026 贺智贤 · 华东理工大学 · Hosted on GitHub Pages</p>
+        </div>
+    </footer>
+
+    <!-- 微信弹窗 -->
+    <div class="modal-backdrop" id="wechatModal" role="dialog" aria-modal="true" aria-labelledby="wechatTitle">
+        <div class="modal-dialog">
+            <h3 id="wechatTitle">微信联系</h3>
+            <p>微信号：<strong>15956021225</strong></p>
+            <div class="qr-box">
+                <img src="assets/images/wechat-qr.jpg" alt="贺智贤微信二维码">
+            </div>
+            <div style="display:flex; gap:8px; justify-content:center;">
+                <button type="button" class="btn btn-primary btn-sm" data-copy="15956021225">复制微信号</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-close-modal>关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 截图灯箱 -->
+    <div class="modal-backdrop" id="lightbox" role="dialog" aria-modal="true" aria-label="项目截图预览">
+        <div class="lightbox-inner">
+            <img id="lightboxImg" src="" alt="">
+            <div class="lightbox-caption" id="lightboxCaption"></div>
+            <button type="button" class="btn btn-secondary btn-sm" data-close-modal>关闭预览 (ESC)</button>
+        </div>
+    </div>
+
+    <!-- Toast 轻提示 -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

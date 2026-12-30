@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>贺智贤 — 个人简历</title>
+    <link rel="preconnect" href="https://fonts.loli.net" crossorigin>
+    <link href="https://fonts.loli.net/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #eef2f6;
+            --paper: #ffffff;
+            --text: #0f172a;
+            --text-secondary: #334155;
+            --text-muted: #64748b;
+            --accent: #0f766e;
+            --border: #e2e8f0;
+            --font-sans: "Inter", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Segoe UI", "Microsoft YaHei", sans-serif;
+            --font-mono: "JetBrains Mono", "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.62;
+            padding: 24px 16px 48px;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+        }
+
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        .toolbar {
+            max-width: 840px;
+            margin: 0 auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .toolbar-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-family: var(--font-sans);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            border: 1px solid var(--border);
+            background: #ffffff;
+            color: var(--text);
+            transition: border-color 0.15s ease, color 0.15s ease;
+        }
+
+        .btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+        .btn-primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+        .btn-primary:hover { background: #115e59; color: #ffffff; }
+
+        .paper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--paper);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 36px 44px;
+            box-shadow: 0 14px 36px -10px rgba(15, 23, 42, 0.08);
+        }
+
+        .resume-header {
+            border-bottom: 2px solid var(--text);
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .resume-name {
+            font-size: 26px;
+            font-weight: 700;
+            line-height: 1.25;
+        }
+
+        .resume-meta {
+            font-size: 13.5px;
+            font-weight: 500;
+            color: var(--accent);
+            margin-top: 4px;
+        }
+
+        .resume-contact {
+            font-size: 13px;
+            color: var(--text-secondary);
+            text-align: right;
+            line-height: 1.75;
+        }
+
+        .r-section {
+            margin-bottom: 18px;
+        }
+
+        .r-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .r-title {
+            font-size: 14.5px;
+            font-weight: 700;
+            color: var(--accent);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 5px;
+            margin-bottom: 11px;
+        }
+
+        .entry {
+            margin-bottom: 13px;
+        }
+
+        .entry:last-child {
+            margin-bottom: 0;
+        }
+
+        .entry-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 3px;
+        }
+
+        .entry-title {
+            font-size: 14.5px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .entry-sub {
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+
+        .entry-time {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .entry-tech {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .entry-tech code {
+            font-family: var(--font-mono);
+            color: var(--text-secondary);
+        }
+
+        .bullets {
+            padding-left: 18px;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .bullets li {
+            margin-bottom: 4.5px;
+        }
+
+        .bullets strong {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .skill-lines {
+            list-style: none;
+            font-size: 13px;
+            color: var(--text-secondary);
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .skill-lines strong {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        @media (max-width: 640px) {
+            .paper { padding: 22px 18px; }
+            .resume-contact { text-align: left; }
+        }
+
+        @media print {
+            @page {
+                size: A4;
+                margin: 11mm 13mm;
+            }
+            body {
+                background: #ffffff;
+                padding: 0;
+            }
+            .toolbar {
+                display: none !important;
+            }
+            .paper {
+                border: none;
+                border-radius: 0;
+                box-shadow: none;
+                padding: 0;
+                max-width: 100%;
+            }
+            a {
+                color: var(--text);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="toolbar">
+        <div class="toolbar-group">
+            <a href="../index.html" class="btn">← 返回主页</a>
+        </div>
+        <div class="toolbar-group">
+            <a href="../assets/resume.pdf" download="贺智贤-个人简历.pdf" class="btn">下载附件 PDF</a>
+            <button type="button" class="btn btn-primary" onclick="window.print()">打印 / 另存为 PDF</button>
+        </div>
+    </div>
+
+    <article class="paper">
+        <header class="resume-header">
+            <div>
+                <h1 class="resume-name">贺智贤</h1>
+                <div class="resume-meta">华东理工大学 · 计算机技术硕士在读 ｜ 上海 ｜ 方向：XXX</div>
+            </div>
+            <div class="resume-contact">
+                <div>邮箱：hezia0113@163.com ｜ 手机：15956021225</div>
+                <div>GitHub：<a href="https://github.com/hezia1" target="_blank" rel="noopener noreferrer">github.com/hezia1</a> ｜ 主页：<a href="../index.html">hezia1.github.io</a></div>
+            </div>
+        </header>
+
+        <section class="r-section">
+            <h2 class="r-title">教育背景</h2>
+            <div class="entry">
+                <div class="entry-head">
+                    <div>
+                        <span class="entry-title">华东理工大学</span>
+                        <span class="entry-sub"> · 计算机技术（硕士研究生）</span>
+                    </div>
+                    <span class="entry-time">2026.09 – 至今</span>
+                </div>
+                <ul class="bullets">
+                    <li><strong>关注领域：</strong>AI Agent 系统工程、程序静态分析、应用安全基础设施与 XXX。</li>
+                </ul>
+            </div>
+
+            <div class="entry">
+                <div class="entry-head">
+                    <div>
+                        <span class="entry-title">华东理工大学</span>
+                        <span class="entry-sub"> · 信息管理与信息系统（本科）｜ 微专业：计算机科学与技术</span>
+                    </div>
+                    <span class="entry-time">2022.09 – 2026.06</span>
+                </div>
+                <ul class="bullets">
+                    <li><strong>核心课程：</strong>数据结构、操作系统、计算机网络、计算机组成原理、数据库程序设计、C 语言程序设计。</li>
+                    <li><strong>获奖情况：</strong>华东理工大学优秀奖学金、美国大学生数学建模竞赛二等奖、商创杯创业仿真决策大赛二等奖、银商杯智慧支付大赛三等奖（推荐算法、时序预测）。</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="r-section">
+            <h2 class="r-title">实习经历</h2>
+            <div class="entry">
+                <div class="entry-head">
+                    <div>
+                        <span class="entry-title">舍弗勒有限公司（Schaeffler）</span>
+                        <span class="entry-sub"> · 项目实习生（工业自动化与 AGV 路径调度分析）</span>
+                    </div>
+                    <span class="entry-time">2024.06 – 2024.08</span>
+                </div>
+                <ul class="bullets">
+                    <li><strong>车间拓扑抽象与图数据建模：</strong>将产线工位布局、通道节点、行驶约束与任务分配逻辑抽象为结构化路径图模型与标准化数据表，支撑多版本 AGV 调度方案的自动化分析与复用。</li>
+                    <li><strong>Python 脚本化路径对比与冲突检测：</strong>编写 Python 数据处理与评估脚本（结合 Excel 交叉校验），对多套候选运行路径进行批量对比、节点交汇冲突检测与节拍瓶颈识别，定位潜在拥堵与低效路段并输出量化优化结论。</li>
+                    <li><strong>工程约束抽象与跨团队协同：</strong>协同生产、设备及外部供应商梳理现场运行边界条件，将非结构化工业约束转化为可计算、可验证的评估指标，推动 AGV 路径方案按期迭代落地。</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="r-section">
+            <h2 class="r-title">核心工程项目</h2>
+            <div class="entry">
+                <div class="entry-head">
+                    <div>
+                        <span class="entry-title">PR-Sentinel：代码库影响面分析与 PR 风险审查多智能体系统</span>
+                        <span class="entry-sub"> · <a href="https://github.com/hezia1/pr-sentinel" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+                    </div>
+                    <span class="entry-time">独立架构与全栈实现</span>
+                </div>
+                <div class="entry-tech">技术栈：<code>Python 3.12 · LangGraph · MCP · Tree-sitter · Docker Sandbox · FastAPI · PostgreSQL/pgvector · Redis 7 · Langfuse · React 19</code></div>
+                <ul class="bullets">
+                    <li><strong>双层反思状态机与 MCP 工具域：</strong>基于 LangGraph 构建 <code>Triage → AST∥Git → Sandbox → Skeptic 反思 → HITL → Report</code> 有环状态机；自研 3 组 MCP Server 实现 Tree-sitter 1–N 跳跨文件调用链与三维加权 pytest 单测映射、Git 热点/Revert 考古及 6 重隔离 Docker 沙箱（无网、只读根、非 root、<code>cap_drop ALL</code>、1G/1C/128 PIDs 限额、60s 强杀与 <code>auto</code> 临时副本防写冲突）。</li>
+                    <li><strong>AgentHarness 运行底座与上下文工程：</strong>实现 Pydantic 自修正、SHA-256 指纹 Doom Loop 纠偏与 85% 预算硬熔断；落地超 1,500 Token 日志卸载 + <code>read_artifact</code> 翻页、保 <code>(assistant+tool)</code> 原子对滑动窗口压缩与 <code>&lt;untrusted_code_diff&gt;</code> 防注入；封装跨平台 Checkpointer 支持 HITL 挂起恢复与 Time-Travel 回溯。</li>
+                    <li><strong>热连接池、长期记忆与分布式治理：</strong>设计单 Task 常驻热 MCP 连接池与多路复用并发执行；基于 <code>pgvector</code> 实现向量空间隔离、指纹去重与 90 天半衰期时间衰减误报抑制；基于 Redis 构建幂等缓存、Lua 原子锁、遵循 Happens-Before 语义的 Streams 跨 Worker SSE 与限流，打通 GitHub Webhook Sticky Comment 门禁与 Langfuse v2 观测。</li>
+                    <li><strong>60 例 Golden Dataset 客观消融评测：</strong>借评测定位修复同 PR 单测覆盖度跳过缺陷，相比裸 Diff 基线将 F1 从 <strong>40.0% 提升至 100.0%</strong>，误报率与幻觉率降至 <strong>0.0%</strong>，并将 <strong>41.1%</strong> Token 卸载至轻量模型。</li>
+                </ul>
+            </div>
+
+            <div class="entry">
+                <div class="entry-head">
+                    <div>
+                        <span class="entry-title">砺安 · LianSec：本地优先 AI 驱动一体化应用安全与渗透测试平台</span>
+                        <span class="entry-sub"> · <a href="https://github.com/hezia1/liansec-appsec" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+                    </div>
+                    <span class="entry-time">全栈架构与安全工程</span>
+                </div>
+                <div class="entry-tech">技术栈：<code>FastAPI · Celery · React 19 · TypeScript · PostgreSQL 16 · Redis 7 · Docker Compose · Semgrep / Syft / Grype / Trivy / Checkov</code></div>
+                <ul class="bullets">
+                    <li><strong>双通道 SAST 审计与六维漏洞对账：</strong>融合 Semgrep/Gitleaks、多语言静态路由解析与双通道 AI 审计（源码证据锚定 + 四态裁定降噪），落地六维作用域生命周期对账与 AI 静默失败保护，防止误清未修复漏洞。</li>
+                    <li><strong>Agent / MCP 三阶段审计与“零密钥入箱”沙箱：</strong>构建 4 类检测器 + 9 大规则库、4 套语义审计技能与一次性隔离 Docker 动态沙箱；通过蜜罐凭据诱捕、宿主机模型反向代理（零真实密钥入箱、域名白名单与限流脱敏）及工具钩子/文件监控/系统调用三源 EDR 捕获隐蔽恶意行为。</li>
+                    <li><strong>独立原生渗透测试工作区：</strong>设计实现物理隔离的数据存储与模型通道、跨端口受限加密 Cookie 会话桥接、请求级实时鉴权；实现 <code>core</code>（15 项）/ <code>kali</code>（50+ 项）双档镜像启动期工具可用性自动对账，通过数据库事务级触发器记录零敏感执行审计并与主站台账联动。</li>
+                    <li><strong>供应链隔离解析与跨项目攻击链：</strong>构建移动端无直连外网 + 白名单代理双容器依赖解析与高杠杆升级分析；融合代码图谱与 CWE 模板 + 大模型双通道攻击链挖掘，输出 0–100 分 A–F 级 ASPM 评分并开放 8 类内置 MCP 能力域。</li>
+                </ul>
+            </div>
+
+            <div class="entry">
+                <div class="entry-head">
+                    <div>
+                        <span class="entry-title">本科数据建模与知识图谱实践</span>
+                        <span class="entry-sub"> · 在线健康社区知识图谱（负责人） / 美赛可持续旅游优化建模（队长 · 二等奖）</span>
+                    </div>
+                    <span class="entry-time">2024.12 – 2025.06</span>
+                </div>
+                <ul class="bullets">
+                    <li>基于 Python 采集清洗医患问答语料，结合 <code>jieba</code> + <strong>LDA 主题模型</strong> 挖掘高频议题，抽取疾病/症状/检查/治疗关系并基于 <strong>Neo4j</strong> 构建高血压领域知识图谱。</li>
+                    <li>围绕游客量、环境成本与经济收益构建多指标优化模型，使用<strong>模拟退火算法</strong>求解约束下的近似最优策略，主笔英文论文获美国大学生数学建模竞赛二等奖。</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="r-section">
+            <h2 class="r-title">专业技能与语言</h2>
+            <ul class="skill-lines">
+                <li><strong>语言水平：</strong>英语 CET-6，具备英文技术文档阅读与英文论文撰写能力。</li>
+                <li><strong>AI Agent 工程：</strong>熟悉 LangGraph 状态机、MCP 协议开发、AgentHarness 护栏与评测、pgvector 长期记忆、ModelRouter 分级路由与 Langfuse 可观测性。</li>
+                <li><strong>开发与数据：</strong>熟练使用 Python（FastAPI / Celery / Pytest / Ruff / Mypy）、C / C++、TypeScript、SQL；熟悉 PostgreSQL、Redis（Streams / Lua 锁 / 限流）、Neo4j、React 19 与 LDA/优化建模。</li>
+                <li><strong>安全与基础设施：</strong>熟悉 Tree-sitter AST 分析、SAST/SCA/SBOM/IaC 工具链、Docker 多阶段构建与非 root/无网/反向代理隔离沙箱、RBAC/OIDC、Nginx 与 Linux。</li>
+            </ul>
+        </section>
+    </article>
+</body>
+</html>
